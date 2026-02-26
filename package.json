@@ -1,0 +1,20 @@
+{
+  "name": "tplink-crm-web",
+  "version": "1.0.0",
+  "description": "TP-LINK CRM 产品查询工具",
+  "scripts": {
+    "serve": "npx http-server public -p 8080 -c-1",
+    "build": "echo 'Static site - no build needed'",
+    "cap:init": "npx cap init 'TP-LINK CRM' com.tplink.crm --web-dir public",
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a90ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>TP-LINK CRM 产品查询</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录页面 -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="logo">TP-LINK</div>
+                    <h1>CRM 产品查询</h1>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <input type="text" id="username" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input type="password" id="password" placeholder="请输入密码" required>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">记住账号</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+                        <span class="btn-text">登录</span>
+                        <span class="btn-loading" style="display:none;">登录中...</span>
+                    </button>
+                </form>
+                <div id="login-error" class="error-msg"></div>
+            </div>
+        </div>
+
+        <!-- 主页面 - 产品搜索 -->
+        <div id="main-page" class="page">
+            <header class="header">
+                <div class="header-title">
+                    <span id="user-info"></span>
+                </div>
+                <button class="btn-logout" onclick="App.logout()">退出</button>
+            </header>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="输入产品型号搜索">
+                <button class="btn btn-primary" id="search-btn">搜索</button>
+            </div>
+            
+            <div class="filter-bar">
+                <label class="checkbox-inline">
+                    <input type="checkbox" id="hide-discontinued" checked>
+                    不看停产设备
+                </label>
+                <span id="status-text" class="status-text">请输入型号搜索</span>
+            </div>
+            
+            <div class="product-list" id="product-list">
+                <!-- 产品列表 -->
+            </div>
+        </div>
+
+        <!-- 产品详情页面 -->
+        <div id="detail-page" class="page">
+            <header class="header">
+                <button class="btn-back" onclick="App.showPage('main')">← 返回</button>
+                <div class="header-title">产品详情</div>
+            </header>
+            
+            <div class="detail-content" id="detail-content">
+                <!-- 详情内容 -->
+            </div>
+            
+            <div class="detail-footer">
+                <button class="btn btn-success btn-block" id="inventory-btn">查询库存</button>
+            </div>
+        </div>
+
+        <!-- 库存页面 -->
+        <div id="inventory-page" class="page">
+            <header class="header">
+                <button class="btn-back" onclick="App.showPage('detail')">← 返回</button>
+                <div class="header-title" id="inventory-title">库存信息</div>
+            </header>
+            
+            <div class="inventory-content" id="inventory-content">
+                <!-- 库存内容 -->
+            </div>
+        </div>
+
+        <!-- 加载遮罩 -->
+        <div id="loading-overlay" class="loading-overlay" style="display:none;">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">加载中...</div>
+        </div>
+
+        <!-- Toast 提示 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
